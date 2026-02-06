@@ -69,7 +69,9 @@
     @auth
         <script type="text/javascript" src="{{ URL::asset('js/echo.js') }}"></script>
         <script type="text/javascript" src="{{ URL::asset('js/pusher.js') }}"></script>
-        <script type="text/javascript" src="{{ URL::asset('js/apexcharts.js') }}"></script>
+        @if (request()->routeIs('server.charts', 'project.application.metrics', 'project.database.metrics'))
+            <script type="text/javascript" src="{{ URL::asset('js/apexcharts.js') }}"></script>
+        @endif
         <script type="text/javascript" src="{{ URL::asset('js/purify.min.js') }}"></script>
     @endauth
 </head>
